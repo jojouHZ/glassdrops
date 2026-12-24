@@ -487,9 +487,9 @@ packaging==26.3 \
     # via
     #   huggingface-hub
     #   transformers
-portalocker==3.2.0 \
-    --hash=sha256:1f3002956a54a8c3730586c5c77bf18fae4149e07eaf1c29fc3faf4d5a3f89ac \
-    --hash=sha256:3cdc5f565312224bc570c49337bd21428bba0ef363bbcf58b9ef4a9f11779968
+portalocker==4.5.0 \
+    --hash=sha256:80a98b111507da89685729816248e2d52e29fa78fd2523ae1b64b55817690fce \
+    --hash=sha256:a7155dbbf4b07379980cc01bd2cd367bbb5fcf9646703cd9193ed364a9730c1a
     # via qdrant-client
 protobuf==7.36.2 \
     --hash=sha256:497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb \
