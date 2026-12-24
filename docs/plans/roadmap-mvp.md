@@ -32,7 +32,7 @@
 | S5 | **TMA shell UI + transport** | Drop zone UI, WS client, WebRTC DataChannel P2P with 2.5s relay fallback, progress/cancel, `WebApp.downloadFile`, tg-theme tokens, closing confirmation, burn UX | S2, S3 |
 | S6 | **Bot surface** | `/start`, inline mode result cards, `switchInlineQuery`, deeplink `startapp=r_<room>#<key>` routing | S4 |
 | S7 | **Anti-abuse + owner observability** | Tiered rate limits, upload timeout (60s), fresh-account throttling, `POST /rooms/{id}/report` + auto-burn quarantine, abuse_score strikes, admin digest + 4 push alerts in bot chat | S4, S6 |
-| S8 | **Fake door + release** | "Скоро" buttons + `POST /waitlist/vote` (bbolt, hashed ids), Tip Jar placeholder, VPS deploy, domain+SSL (Caddy), seeding | S5–S7 |
+| S8 | **Fake door + release** | "Coming soon" buttons + `POST /waitlist/vote` (bbolt, hashed ids), Tip Jar placeholder, VPS deploy, domain+SSL (Caddy), seeding | S5–S7 |
 
 **Post-MVP (explicitly out):** Telegram Stars payments, Pass 24h, Pro tiers,
 Cloudflare R2 / S3 presigned uploads, multi-tier edge pools, coturn,

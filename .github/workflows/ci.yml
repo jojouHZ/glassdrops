@@ -40,8 +40,34 @@ jobs:
       - name: go build
         run: go build ./cmd/... ./internal/...
 
-      - name: go test (with race detector)
-        run: go test -race ./cmd/... ./internal/...
+      - name: go test (with race detector + coverage)
+        run: |
+          go test -race -coverprofile=coverage.out ./cmd/... ./internal/...
+          go tool cover -func=coverage.out | tail -1
+
+      - name: Upload Go coverage
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: go-coverage
+          path: coverage.out
+          retention-days: 5
+
+      # Fuzz smoke slot — activates automatically when fuzz targets land
+      # (S2 crypto chunker, S3 binary framing, S4 initData parser are the
+      # planned targets). 10s per target, mirrors the openglass pipeline.
+      - name: Fuzz smoke (10s per target, when present)
+        run: |
+          targets=$(grep -rl "^func Fuzz" internal/ cmd/ 2>/dev/null || true)
+          if [ -z "$targets" ]; then
+            echo "no fuzz targets yet — slot inactive"
+            exit 0
+          fi
+          for f in $targets; do
+            pkg=$(dirname "$f")
+            for fn in $(grep -o '^func Fuzz[A-Za-z0-9_]*' "$f" | awk '{print $2}'); do
+              go test "./$pkg" -run '^$' -fuzz "^${fn}$" -fuzztime 10s
+            done
+          done
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
@@ -84,6 +110,32 @@ jobs:
       - name: pnpm audit (advisory)
         continue-on-error: true
         run: pnpm audit --audit-level=critical
+
+  policy:
+    name: Policy — project invariants as code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Hard invariant: no disk-persistence dependency may ever enter the
+      # tree (RAM-only architecture). Failing this check means the
+      # architecture was broken — never weaken it to green.
+      - name: Zero-persistence guard
+        run: bash scripts/check-zero-persistence.sh
+
+      # AGPLv3 header in every committed source file (AGENTS.md rule 4).
+      - name: License headers
+        run: bash scripts/check-license-headers.sh
+
+      # Committed docs and code are English-only (AGENTS.md rule 1).
+      - name: No cyrillic in committed files
+        run: bash scripts/check-no-cyrillic.sh
+
+      # Blocking secret scan — a committed Telegram bot token is a
+      # catastrophic leak, so unlike Trivy this one gates.
+      - name: Gitleaks (blocking)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.7
 
   security:
     name: Security — govulncheck + Trivy

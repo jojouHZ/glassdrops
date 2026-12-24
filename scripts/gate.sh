@@ -72,6 +72,11 @@ if run_web; then
   fi
 fi
 
+# Policy checks (project invariants as code) always run.
+step "zero-persistence guard" bash scripts/check-zero-persistence.sh
+step "license headers"       bash scripts/check-license-headers.sh
+step "no-cyrillic policy"    bash scripts/check-no-cyrillic.sh
+
 printf '\n=== gate summary\n'
 printf '%s\n' "${results[@]}"
 exit "$failed"
