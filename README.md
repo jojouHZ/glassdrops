@@ -67,8 +67,22 @@ deployment change later, not a rewrite.
 ## Contributing / Security / License
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
-Licensed under [AGPL-3.0-only](LICENSE) — powered by, and a showcase for,
-the OpenGlass project.
+
+## License
+
+Licensed under the [Prosperity Public License 3.0.0](LICENSE) —
+**source-available, free for noncommercial use**:
+
+- **Free forever** for personal projects, research, education, hobby,
+  charitable/educational/government organizations.
+- **Commercial use**: a thirty-day trial is included; companies must
+  purchase a commercial license once it expires — contact
+  jojou112@gmail.com.
+- This is deliberately not OSI-"open-source": the license exists so the
+  project cannot be commercially outrun by a better-funded copy, while
+  staying fully readable, auditable and hackable for everyone else.
+
+Powered by, and a showcase for, the OpenGlass project.
 
 ## Development
 

@@ -15,10 +15,12 @@ by a single maintainer; external contributions are welcome through GitHub.
 ## Requirements for acceptable contributions
 
 - **Language:** all committed documentation and code comments are in English.
-- **License:** contributions are licensed under AGPLv3; new source files
+- **License:** contributions are licensed under the Prosperity Public
+  License 3.0.0 (see below for the exact terms your contribution is
+  submitted under); new source files
   carry the SPDX header
   (`Copyright (C) 2026 GlassDrops contributors` /
-  `SPDX-License-Identifier: AGPL-3.0-only`).
+  `SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0`).
 - **Tests:** new features and bug fixes come with tests. `go test ./...`
   and `pnpm test` in `apps/tma` and `packages/core` must pass.
 - **CI green:** gofmt, golangci-lint, vue-tsc typecheck, and the test
@@ -37,3 +39,24 @@ by a single maintainer; external contributions are welcome through GitHub.
 
 Small, ordered commits — one logical step each. Describe *why*, not only
 *what*.
+
+## Contributor licensing terms
+
+By submitting a contribution (pull request, patch, or suggestion that is
+incorporated), you agree that:
+
+1. Your contribution is licensed back to the project on the terms of the
+   **Apache License 2.0** — matching the "Contributions Back" clause of
+   the Prosperity Public License 3.0.0, so contributing never counts as
+   commercial use of the software.
+2. You grant the licensor (**Suleimanov Roman Muzafeddinovich**) a
+   perpetual, irrevocable, worldwide, non-exclusive right to use,
+   sublicense, and relicense your contribution **as part of this project
+   under any license terms, including commercial licenses sold to
+   companies**. Without this grant the project could not offer commercial
+   licensing at all — it is the standard dual-licensing arrangement.
+3. You confirm you have the right to submit the contribution (your own
+   work, or properly licensed with attribution preserved).
+
+If you cannot agree to these terms, please open an issue describing the
+change instead of a pull request — suggestions are always welcome.

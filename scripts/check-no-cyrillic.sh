@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copyright (C) 2026 GlassDrops contributors
-# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 #
 # Committed documentation and code are English-only (AGENTS.md rule 1).
 # Russian is local-only by design (gitignored RU drafts in the repo root

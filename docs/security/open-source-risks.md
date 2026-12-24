@@ -2,7 +2,7 @@
 
 **Status:** binding security requirements — referenced by the roadmap and
 enforced per-slice. Owner-supplied risk analysis, adopted 2026-12-24.
-**Philosophy:** the code is public (AGPLv3), so security must never depend
+**Philosophy:** the code is public (Prosperity 3.0.0, source-available), so security must never depend
 on secrecy of the code — only on secrecy of keys and correctness of
 validation. Obscurity measures below are speed bumps for commodity abuse,
 not the primary defense; each entry names the real defense honestly.

@@ -24,7 +24,7 @@
 
 | # | Scope | Contents | Depends on |
 |---|-------|----------|------------|
-| S0 | **Open-source docs & knowledge base** | LICENSE (AGPLv3), proper README, CONTRIBUTING, SECURITY, CHANGELOG, EN translations of the 4 concept docs into `docs/`, vectorization refresh | — |
+| S0 | **Open-source docs & knowledge base** | LICENSE (Prosperity 3.0.0 — changed from AGPLv3 post-S0), proper README, CONTRIBUTING, SECURITY, CHANGELOG, EN translations of the 4 concept docs into `docs/`, vectorization refresh | — |
 | S1 | **Repo scaffold & toolchain** | Go module, `cmd/server` healthz, `internal/` placeholders, pnpm workspace (`packages/core`, `apps/tma`), green `gate`, CI | — |
 | S2 | **Core crypto engine** (`packages/core`) | ECDH key exchange, AES-GCM chunk encrypt/decrypt, SAS derivation (emoji), session state machine, chunker — pure TS + vitest | S1 |
 | S3 | **Backend core: rooms + signaling + RAM relay** | WS hub (ported pattern), ephemeral rooms in `sync.Map`, TTL janitor, **parser hardening per risks R3: size validation before allocation, recover() per WS goroutine, fuzz targets for chunk-frame + envelope parsers** (5s tick, zeroing), binary chunk frames (12-byte header contract), resync, OOM watermark (70% → P2P-only) | S1 |

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copyright (C) 2026 GlassDrops contributors
-# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 #
 # Zero-persistence guard — the product's hard invariant as code.
 # GlassDrops must NEVER gain a disk-persistence dependency: no SQL drivers,
