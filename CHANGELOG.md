@@ -8,6 +8,15 @@ change behaviour between minor versions, and a hyphenated suffix
 
 ## [Unreleased]
 
+### Changed
+- **License changed from AGPL-3.0-only to the Prosperity Public License
+  3.0.0.** Source-available: free for noncommercial use (personal, research,
+  education, charity, government), thirty-day commercial trial, paid
+  commercial license afterwards (jojou112@gmail.com). Applied before any
+  external contributions, while the sole copyright holder can relicense
+  cleanly. CONTRIBUTING now includes the dual-licensing contributor grant.
+
+
 ### Added
 
 - Project scaffolding and open-source documentation (S0).

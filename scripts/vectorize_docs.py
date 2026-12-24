@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 """
 GlassDrops Documentation Vectorizer
 Converts markdown documentation to vector embeddings for Qdrant knowledge base.

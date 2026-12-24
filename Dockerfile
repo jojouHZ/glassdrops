@@ -1,5 +1,5 @@
-# Copyright (C) 2026 GlassDrops contributors
-# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 
 # GlassDrops server image — monolith-first (control plane + edge contracts
 # in one binary). Zero-Persistence: no volumes, no data directories.
