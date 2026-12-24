@@ -23,6 +23,6 @@
     "vite": "^7.3.0",
     "vitest": "^4.0.16",
     "vue-tsc": "^3.3.14",
-    "@vitest/coverage-v8": "^4.0.16"
+    "@vitest/coverage-v8": "^5.1.2"
   }
 }
