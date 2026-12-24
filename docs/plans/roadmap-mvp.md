@@ -27,12 +27,12 @@
 | S0 | **Open-source docs & knowledge base** | LICENSE (AGPLv3), proper README, CONTRIBUTING, SECURITY, CHANGELOG, EN translations of the 4 concept docs into `docs/`, vectorization refresh | — |
 | S1 | **Repo scaffold & toolchain** | Go module, `cmd/server` healthz, `internal/` placeholders, pnpm workspace (`packages/core`, `apps/tma`), green `gate`, CI | — |
 | S2 | **Core crypto engine** (`packages/core`) | ECDH key exchange, AES-GCM chunk encrypt/decrypt, SAS derivation (emoji), session state machine, chunker — pure TS + vitest | S1 |
-| S3 | **Backend core: rooms + signaling + RAM relay** | WS hub (ported pattern), ephemeral rooms in `sync.Map`, TTL janitor (5s tick, zeroing), binary chunk frames (12-byte header contract), resync, OOM watermark (70% → P2P-only) | S1 |
-| S4 | **TMA auth + control API** | `initData` HMAC-SHA256 validation, `POST /api/v1/rooms`, `GET /rooms/{id}/resolve`, edge JWT (EdDSA), base rate limiting (429) | S3 |
+| S3 | **Backend core: rooms + signaling + RAM relay** | WS hub (ported pattern), ephemeral rooms in `sync.Map`, TTL janitor, **parser hardening per risks R3: size validation before allocation, recover() per WS goroutine, fuzz targets for chunk-frame + envelope parsers** (5s tick, zeroing), binary chunk frames (12-byte header contract), resync, OOM watermark (70% → P2P-only) | S1 |
+| S4 | **TMA auth + control API** | `initData` HMAC-SHA256 validation, `POST /api/v1/rooms`, `GET /rooms/{id}/resolve`, edge JWT (EdDSA), base rate limiting (429) | S3, **initData as R4 anti-clone layer (mandatory on every control request), deploy-time EdDSA keypair + salt generation design per R2** |
 | S5 | **TMA shell UI + transport** | Drop zone UI, WS client, WebRTC DataChannel P2P with 2.5s relay fallback, progress/cancel, `WebApp.downloadFile`, tg-theme tokens, closing confirmation, burn UX | S2, S3 |
 | S6 | **Bot surface** | `/start`, inline mode result cards, `switchInlineQuery`, deeplink `startapp=r_<room>#<key>` routing | S4 |
-| S7 | **Anti-abuse + owner observability** | Tiered rate limits, upload timeout (60s), fresh-account throttling, `POST /rooms/{id}/report` + auto-burn quarantine, abuse_score strikes, admin digest + 4 push alerts in bot chat | S4, S6 |
-| S8 | **Fake door + release** | "Coming soon" buttons + `POST /waitlist/vote` (bbolt, hashed ids), Tip Jar placeholder, VPS deploy, domain+SSL (Caddy), seeding | S5–S7 |
+| S7 | **Anti-abuse + owner observability** | **Env-configured (never hardcoded, per R1)** tiered rate limits, upload timeout (60s), fresh-account throttling, `POST /rooms/{id}/report` + auto-burn quarantine, abuse_score strikes, admin digest + 4 push alerts in bot chat | S4, S6 |
+| S8 | **Fake door + release** | "Coming soon" buttons + `POST /waitlist/vote` (bbolt, hashed ids), Tip Jar placeholder, VPS deploy, domain+SSL (Caddy), seeding | S5–S7, **deploy-time key generation + rotation runbook per R2** |
 
 **Post-MVP (explicitly out):** Telegram Stars payments, Pass 24h, Pro tiers,
 Cloudflare R2 / S3 presigned uploads, multi-tier edge pools, coturn,
