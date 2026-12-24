@@ -1,0 +1,51 @@
+# Python
+.venv/
+.venv-kb/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Node / frontend
+node_modules/
+dist/
+dist-dev/
+*.local
+
+# Qdrant local storage (if bind-mounted)
+qdrant_storage/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Code graph artifacts (local-only, rebuilt by `.codegraph/codegraph index`)
+.codegraph/
+
+# === Internal development infrastructure (local-only, never committed) ===
+.devin/
+# RU course drafts — local-only (committed docs are English-only)
+docs/course/ru/
+AGENTS.md
+scripts/test_agents.py
+scripts/test_structure.py
+docs/PROJECT_CHECKUP.md
+# RU founding concept docs — local-only until translated (rule: EN-only commits)
+concept-tma-drop.md
+runtime-and-server-topology.md
+monetization-and-infra.md
+anti-abuse-and-dashboard.md
+
+# Playwright / WebView E2E artifacts (never committed)
+test-results/
+playwright-report/
+**/.e2e-state.json
+data/
