@@ -1,0 +1,117 @@
+# Copyright (C) 2026 GlassDrops contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Go — build, test, lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27'
+          check-latest: true  # always resolve the newest 1.26.x patch — stdlib CVEs land in patch releases
+          cache: true
+
+      - name: gofmt
+        run: |
+          diff=$(gofmt -l cmd internal)
+          if [ -n "$diff" ]; then
+            echo "Unformatted files:"; echo "$diff"; exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./cmd/... ./internal/...
+
+      - name: go build
+        run: go build ./cmd/... ./internal/...
+
+      - name: go test (with race detector)
+        run: go test -race ./cmd/... ./internal/...
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.14.0
+          args: ./cmd/... ./internal/...
+
+  frontend:
+    name: Frontend — typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.22.0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: MVP bundle guard
+        run: pnpm verify:mvp-bundle
+
+      # Advisory: npm ecosystem noise — report but do not gate.
+      - name: pnpm audit (advisory)
+        continue-on-error: true
+        run: pnpm audit --audit-level=critical
+
+  security:
+    name: Security — govulncheck + Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27'
+          check-latest: true
+          cache: true
+
+      # Gate: reachable Go vulnerabilities only — near-zero noise.
+      # Zero external deps in S1, but the pipeline must exist before deps land.
+      - name: govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+          govulncheck ./cmd/... ./internal/...
+
+      # Advisory: FS + secret scan at HIGH/CRITICAL.
+      - name: Trivy fs scan (advisory)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        continue-on-error: true
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          scanners: vuln,secret
+          ignore-unfixed: true

@@ -1,0 +1,15 @@
+# Copyright (C) 2026 GlassDrops contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+node_modules
+dist
+.git
+.codegraph
+.venv-kb
+.github
+docs
+scripts
+apps
+packages
+*.md
+docker-compose.yml
+Dockerfile
