@@ -1,0 +1,34 @@
+// Copyright (C) 2026 GlassDrops contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package config
+
+import "testing"
+
+func TestLoadDefault(t *testing.T) {
+	cfg, err := Load()
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if cfg.ListenAddr != ":8081" {
+		t.Fatalf("ListenAddr = %q, want :8081", cfg.ListenAddr)
+	}
+}
+
+func TestLoadOverride(t *testing.T) {
+	t.Setenv("GLASSDROPS_LISTEN", "127.0.0.1:9090")
+	cfg, err := Load()
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if cfg.ListenAddr != "127.0.0.1:9090" {
+		t.Fatalf("ListenAddr = %q, want 127.0.0.1:9090", cfg.ListenAddr)
+	}
+}
+
+func TestLoadRejectsGarbage(t *testing.T) {
+	t.Setenv("GLASSDROPS_LISTEN", "not-a-host-port-pair!!!")
+	if _, err := Load(); err == nil {
+		t.Fatal("Load: expected error for malformed GLASSDROPS_LISTEN, got nil")
+	}
+}

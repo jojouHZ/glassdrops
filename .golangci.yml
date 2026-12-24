@@ -1,0 +1,18 @@
+# Copyright (C) 2026 GlassDrops contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# golangci-lint — minimal profile per team decision:
+# gate on correctness/security, not style noise.
+version: "2"
+
+linters:
+  enable:
+    - errcheck    # unchecked errors
+    - govet       # go vet superset
+    - staticcheck # honnef.co/go/tools
+    - ineffassign # dead assignments
+    - gosec       # SAST: weak crypto, hardcoded secrets
+
+formatters:
+  enable:
+    - gofmt
