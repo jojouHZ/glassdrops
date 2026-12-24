@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (C) 2026 GlassDrop contributors
+# Copyright (C) 2026 GlassDrops contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 #
 # Local gate — everything CI runs, in one command, for branches that are not
@@ -11,7 +11,7 @@
 #   GATE_SKIP_E2E=1 …        # skip the browser run (e.g. no WebView harness)
 #
 # Needs: Go + golangci-lint on PATH, and for E2E: the WebView/Telegram client
-# harness once it exists. No Postgres — GlassDrop is Zero-Persistence by
+# harness once it exists. No Postgres — GlassDrops is Zero-Persistence by
 # design (RAM-only relay), so there are no store-parity tests to gate.
 #
 # Local toolchain defaults: when Go or a Playwright browser cache exist in
@@ -61,12 +61,12 @@ if run_go; then
 fi
 if run_web; then
   step "typecheck"        pnpm typecheck
-  step "core tests"       pnpm --filter @glassdrop/core test
-  step "tma tests x3"     repeat 3 pnpm --filter @glassdrop/tma test
+  step "core tests"       pnpm --filter @glassdrops/core test
+  step "tma tests x3"     repeat 3 pnpm --filter @glassdrops/tma test
   step "build"            pnpm build
   step "mvp bundle guard" pnpm verify:mvp-bundle
   if [ -z "${GATE_SKIP_E2E:-}" ]; then
-    step "e2e (WebView harness)" pnpm --filter @glassdrop/tma e2e
+    step "e2e (WebView harness)" pnpm --filter @glassdrops/tma e2e
   else
     results+=("skip  e2e (GATE_SKIP_E2E set)")
   fi

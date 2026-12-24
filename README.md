@@ -1,4 +1,4 @@
-# GlassDrop
+# GlassDrops
 
 Instant end-to-end-encrypted transfer of files, passwords and secrets inside
 Telegram — a Mini App (TMA) + Bot spin-off of
@@ -17,7 +17,7 @@ the repo root; English docs land in `docs/` as implementation begins.
 
 - `.devin/` — agent system config and skills (local-only)
 - `.codegraph/` — code-graph index + MCP server (local-only)
-- `scripts/vectorize_docs.py` — docs → BGE-large → Qdrant `glassdrop_docs`
+- `scripts/vectorize_docs.py` — docs → BGE-large → Qdrant `glassdrops_docs`
 - `scripts/tei_shim.py` — local `/embed` endpoint (BGE-large on CPU)
 - `scripts/gate.sh` — local gate (`pnpm gate`)
 

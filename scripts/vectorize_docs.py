@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GlassDrop Documentation Vectorizer
+GlassDrops Documentation Vectorizer
 Converts markdown documentation to vector embeddings for Qdrant knowledge base.
 Uses hierarchical smart chunking and BGE-large embeddings (1024-dimensional).
 """
@@ -156,7 +156,7 @@ class MarkdownChunker:
 
 
 class DocumentationVectorizor:
-    """Main vectorization pipeline for GlassDrop documentation."""
+    """Main vectorization pipeline for GlassDrops documentation."""
     
     def __init__(self, qdrant_url: str = "localhost", qdrant_port: int = 6333,
                  tei_url: str = None):
@@ -176,7 +176,7 @@ class DocumentationVectorizor:
             self.model = SentenceTransformer('BAAI/bge-large-en-v1.5')
             print("Model loaded successfully!")
 
-        self.collection_name = "glassdrop_docs"
+        self.collection_name = "glassdrops_docs"
         
     def determine_case_type(self, file_path: str) -> str:
         """Determine the type of documentation case."""
@@ -396,7 +396,7 @@ def main():
     """Main execution function."""
     import argparse
     
-    parser = argparse.ArgumentParser(description='Vectorize GlassDrop documentation')
+    parser = argparse.ArgumentParser(description='Vectorize GlassDrops documentation')
     parser.add_argument('--directory', '-d', default='docs', 
                        help='Directory containing markdown files')
     parser.add_argument('--file', '-f', help='Single file to vectorize')

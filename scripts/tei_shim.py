@@ -1,4 +1,4 @@
-# Copyright (C) 2025 GlassDrop contributors
+# Copyright (C) 2025 GlassDrops contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 """Minimal TEI-compatible /embed endpoint backed by sentence-transformers.
 

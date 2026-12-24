@@ -70,5 +70,5 @@ jobs:
     - name: Summary
       run: |
         echo "Documentation vectorization completed successfully"
-        echo "Qdrant collection: glassdrop_docs"
+        echo "Qdrant collection: glassdrops_docs"
         echo "Embeddings: BGE-large (1024-dimensional)"
