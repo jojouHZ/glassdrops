@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@glassdrops/core": "workspace:*",
-    "pinia": "^3.0.4",
+    "pinia": "^4.1.1",
     "vue": "^3.5.25"
   },
   "devDependencies": {
