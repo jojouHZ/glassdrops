@@ -38,6 +38,7 @@ AGENTS.md
 scripts/test_agents.py
 scripts/test_structure.py
 docs/PROJECT_CHECKUP.md
+docs/SETUP_LOG.md
 # RU founding concept docs — local-only until translated (rule: EN-only commits)
 concept-tma-drop.md
 runtime-and-server-topology.md
