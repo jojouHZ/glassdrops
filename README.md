@@ -69,3 +69,52 @@ deployment change later, not a rewrite.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 Licensed under [AGPL-3.0-only](LICENSE) — powered by, and a showcase for,
 the OpenGlass project.
+
+## Development
+
+### Prerequisites
+
+- **Go 1.27+** (toolchain auto-detected by the gate from `~/sdk/go` or `/usr/local/go`)
+- **Node.js 24+** and **pnpm 11** (`corepack enable` or `npm i -g pnpm`)
+- **golangci-lint** v2 on PATH (for the gate's lint step)
+- Docker (optional, for the image build)
+
+### Quick start
+
+```bash
+pnpm install                     # install workspace deps
+GATE_SKIP_E2E=1 bash scripts/gate.sh   # full local verification gate
+go run ./cmd/server              # start the server on :8081
+curl localhost:8081/healthz      # {"status":"ok",...}
+```
+
+### Gate
+
+`scripts/gate.sh` runs everything CI runs, locally, in one command:
+
+```bash
+pnpm gate                        # full gate (requires E2E harness — not yet present)
+GATE_SKIP_E2E=1 pnpm gate        # skip browser E2E (current default until S5)
+GATE_ONLY=go pnpm gate           # Go side only
+GATE_ONLY=web pnpm gate          # web side only
+```
+
+### Repository layout
+
+| Path | Contents |
+|------|----------|
+| `cmd/server` | Server entrypoint (monolith: control plane + edge contracts) |
+| `internal/config` | Env configuration loader |
+| `internal/rooms` | Ephemeral room manager (S3) |
+| `internal/relay` | Encrypted RAM relay (S3) |
+| `internal/ws` | WebSocket hub + signaling (S3) |
+| `internal/tgauth` | Telegram initData HMAC validation (S4) |
+| `internal/edgeauth` | Edge JWT validation (S4) |
+| `packages/core` | Crypto engine, WebRTC transport, session state — platform-agnostic |
+| `apps/tma` | Telegram Mini App shell (thin layer over core) |
+| `docs/architecture` | Runtime topology and distributed contracts |
+| `docs/plans` | Roadmap and slice plans |
+| `scripts` | Gate, vectorization, dev tooling |
+
+The architecture contract lives in
+[`docs/architecture/runtime-topology.md`](docs/architecture/runtime-topology.md).
