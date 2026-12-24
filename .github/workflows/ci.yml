@@ -136,6 +136,8 @@ jobs:
       # catastrophic leak, so unlike Trivy this one gates.
       - name: Gitleaks (blocking)
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # required for PR scans since v2.x
 
   security:
     name: Security — govulncheck + Trivy
