@@ -1,0 +1,27 @@
+{
+  "name": "@glassdrops/tma",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit",
+    "verify:mvp-bundle": "node scripts/verify-mvp-bundle.mjs",
+    "e2e": "echo 'E2E harness lands with S5' && exit 1"
+  },
+  "dependencies": {
+    "@glassdrops/core": "workspace:*",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.25"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.3",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.16",
+    "vue-tsc": "^3.3.14"
+  }
+}
