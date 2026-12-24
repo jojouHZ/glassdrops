@@ -44,3 +44,16 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+
+  # Python KB tooling (local vectorization/TEI shim — dev-only, but the
+  # transformers CVE stream is noisy enough to track properly)
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      pip-minor-patch:
+        update-types: [minor, patch]
+

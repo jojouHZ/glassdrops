@@ -9,7 +9,7 @@ allowBuilds:
   esbuild: true
 
 # GHSA glob (AbortSignal bypass, fixed in 14.0.6) and minimatch (globparts
-# amplification DoS, fixed in 11.0.8) — test-only chain transitive deps.
+# amplification DoS; cache-key weighting bypass fixed in 11.0.10) — test-only chain transitive deps.
 overrides:
   glob: 14.0.6
-  minimatch: 11.0.8
+  minimatch: 11.0.10
