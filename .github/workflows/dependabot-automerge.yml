@@ -1,0 +1,52 @@
+# Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
+#
+# Dependabot PR policy (mirrors the dependency-hygiene rules):
+#   - minor/patch updates (incl. grouped) -> auto-merge once CI is green
+#   - major updates -> NEVER auto-merge; owner reviews them consciously
+#   - security updates -> same rules, but they bypass the 7-day cooldown
+#     upstream, so they arrive fast and land fast if non-major
+# Rationale: noise kills attention. Patch/minor bumps with a green gate
+# (which includes the policy job and bundle guard) are lower risk than
+# the attention decay caused by a permanent PR queue.
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+    branches: [main]
+
+# Read-only at top level; the single job carries exactly the write scopes
+# it needs (Scorecard TokenPermissions hardening).
+permissions:
+  contents: read
+
+jobs:
+  automerge:
+    name: Auto-merge minor/patch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # push the merge commit
+      pull-requests: write   # comment on majors + enable auto-merge
+    if: github.actor == 'dependabot[bot]'
+    steps:
+      - name: Fetch dependency metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable auto-merge for minor/patch
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comment on majors (owner decision required)
+        if: steps.metadata.outputs.update-type == 'version-update:semver-major'
+        run: |
+          gh pr comment "$PR_URL" --body "Major version bump — auto-merge disabled by policy. Owner review required: check the changelog, breaking changes and whether the bump is worth taking now."
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

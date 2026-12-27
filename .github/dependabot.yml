@@ -1,0 +1,51 @@
+# Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
+
+version: 2
+
+# Cooldown: a new release is proposed only once it is 7 days old, so a yanked
+# or compromised release is usually gone before it reaches a PR. Security
+# updates ignore the cooldown and still arrive immediately.
+updates:
+  # Go modules — weekly, grouped to keep PR noise low
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      go-minor-patch:
+        update-types: [minor, patch]
+
+  # pnpm workspaces — weekly, dev/prod grouped separately
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # TS7 removed the lib/tsc export vue-tsc needs — majors blocked until
+      # vue-tsc catches up 
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+
+  # GitHub Actions — keeps the SHA-pinned actions current
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  # Docker base images (digest-pinned)
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
