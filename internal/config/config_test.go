@@ -16,7 +16,7 @@ func TestLoadDefault(t *testing.T) {
 }
 
 func TestLoadOverride(t *testing.T) {
-	t.Setenv("GLASSDROPS_LISTEN", "127.0.0.1:9090")
+	t.Setenv("RISTREL_DROP_LISTEN", "127.0.0.1:9090")
 	cfg, err := Load()
 	if err != nil {
 		t.Fatalf("Load: %v", err)
@@ -27,15 +27,15 @@ func TestLoadOverride(t *testing.T) {
 }
 
 func TestLoadRejectsGarbage(t *testing.T) {
-	t.Setenv("GLASSDROPS_LISTEN", "not-a-host-port-pair!!!")
+	t.Setenv("RISTREL_DROP_LISTEN", "not-a-host-port-pair!!!")
 	if _, err := Load(); err == nil {
-		t.Fatal("Load: expected error for malformed GLASSDROPS_LISTEN, got nil")
+		t.Fatal("Load: expected error for malformed RISTREL_DROP_LISTEN, got nil")
 	}
 }
 
 func TestLoadRejectsBadPort(t *testing.T) {
 	for _, v := range []string{":abc", ":99999", "localhost:", ":0"} {
-		t.Setenv("GLASSDROPS_LISTEN", v)
+		t.Setenv("RISTREL_DROP_LISTEN", v)
 		if _, err := Load(); err == nil {
 			t.Errorf("Load(%q): expected error, got nil", v)
 		}

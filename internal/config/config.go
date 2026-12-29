@@ -19,14 +19,14 @@ type Config struct {
 	ListenAddr string
 }
 
-// Load reads configuration from the environment. GLASSDROPS_LISTEN
+// Load reads configuration from the environment. RISTREL_DROP_LISTEN
 // overrides the listen address (default :8081); the value must be
 // host:port with a numeric port in 1-65535 or loading fails fast.
 func Load() (Config, error) {
 	cfg := Config{ListenAddr: defaultListenAddr}
-	if v := os.Getenv("GLASSDROPS_LISTEN"); v != "" {
+	if v := os.Getenv("RISTREL_DROP_LISTEN"); v != "" {
 		if err := checkAddr(v); err != nil {
-			return Config{}, fmt.Errorf("GLASSDROPS_LISTEN %q is not a valid host:port: %w", v, err)
+			return Config{}, fmt.Errorf("RISTREL_DROP_LISTEN %q is not a valid host:port: %w", v, err)
 		}
 		cfg.ListenAddr = v
 	}

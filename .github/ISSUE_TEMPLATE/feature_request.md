@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a new feature for GlassDrops
+about: Suggest a new feature for Ristrel Drop
 title: "'[Feature] '"
 labels: type:feature
 assignees: ''

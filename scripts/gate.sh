@@ -59,12 +59,12 @@ if run_go; then
 fi
 if run_web; then
   step "typecheck"        pnpm typecheck
-  step "core tests"       pnpm --filter @glassdrops/core test
-  step "tma tests x3"     repeat 3 pnpm --filter @glassdrops/tma test
+  step "core tests"       pnpm --filter @ristrel-drop/core test
+  step "tma tests x3"     repeat 3 pnpm --filter @ristrel-drop/tma test
   step "build"            pnpm build
   step "mvp bundle guard" pnpm verify:mvp-bundle
   if [ -z "${GATE_SKIP_E2E:-}" ]; then
-    step "e2e (WebView harness)" pnpm --filter @glassdrops/tma e2e
+    step "e2e (WebView harness)" pnpm --filter @ristrel-drop/tma e2e
   else
     results+=("skip  e2e (GATE_SKIP_E2E set)")
   fi

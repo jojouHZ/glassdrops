@@ -14,7 +14,7 @@ importers:
 
   apps/tma:
     dependencies:
-      '@glassdrops/core':
+      '@ristrel-drop/core':
         specifier: workspace:*
         version: link:../../packages/core
       pinia:
