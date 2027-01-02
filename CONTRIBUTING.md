@@ -25,8 +25,9 @@ by a single maintainer; external contributions are welcome through GitHub.
   and `pnpm test` in `apps/tma` and `packages/core` must pass.
 - **CI green:** gofmt, golangci-lint, vue-tsc typecheck, and the test
   suites are enforced in CI.
-- **Nothing stored:** no database, no user content on disk, no persistent
-  user records. `initData` is checked in memory and never logged.
+- **No content storage:** no database, no user content on disk. The only
+  per-user records are the traffic counters described in the architecture
+  overview. `initData` is checked in memory and never logged.
 - **End-to-end encryption:** keys never reach the server.
 - **Docs stay true:** if your change alters API behavior, error codes, WS
   events, routes, or feature status, update the matching doc in the same

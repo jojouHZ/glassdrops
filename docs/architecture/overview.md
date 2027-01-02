@@ -9,28 +9,32 @@ endpoint and the project skeleton.
 |-----------|------|
 | Mini App (`apps/tma`, `packages/core`) | Interface, encryption, transfer |
 | Server (`cmd/server`) | Authentication, rooms, signaling, TURN credentials |
-| TURN server | Relays encrypted WebRTC traffic over UDP, TCP and TLS |
+| TURN server | Relays encrypted WebRTC traffic when no direct path exists |
 
 ## Session flow
 
 1. The Mini App sends `Telegram.WebApp.initData`. The server verifies its
    HMAC-SHA256 signature and rejects stale `auth_date` values.
 2. The sender creates a room. The invite link carries only the room id:
-   `t.me/ristrel-drop_bot/app?startapp=<room_id>`. No key is ever put in a link.
+   `t.me/<bot_username>/app?startapp=<room_id>`. No key is ever put in a link.
 3. When both sides are connected, the server passes WebRTC signaling between
-   them over WSS and issues short-lived TURN credentials.
-4. Sessions connect through TURN (`iceTransportPolicy: "relay"`), so peers do
-   not learn each other's network addresses.
-5. Both sides compare a short authentication string bound to the session's
-   keys, which exposes a tampering signaling server.
-6. Data flows over an encrypted data channel. The room disappears when the
+   them over WSS.
+4. The peers try a direct connection first. If none can be established, the
+   server issues short-lived TURN credentials and traffic is relayed.
+5. Data flows over an encrypted data channel. The room disappears when the
    session ends.
+6. Both sides can compare a short code derived from the session keys. The
+   comparison is optional; it is what detects a tampering signaling server.
+
+With a direct connection, the two peers can see each other's network address.
 
 ## Data handling
 
-- No database. Files and messages are never written to disk or held by the
-  server for later delivery.
-- Rooms and rate-limit counters live in memory and are lost on restart.
+- Files and messages are never written to disk or held by the server for later
+  delivery.
+- Rooms and rate limits live in memory.
+- The only per-user data on disk is traffic counters, stored encrypted under a
+  keyed hash of the account id and deleted once they are no longer needed.
 - Logs contain no `initData`, request bodies or IP addresses.
 - Operational limits are configuration, not code.
 - The receiving screen has a **Report** action that ends the session.
