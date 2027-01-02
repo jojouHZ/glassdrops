@@ -28,7 +28,7 @@ if [ "$failed" -eq 0 ]; then
   echo "zero-persistence guard ok — no disk database dependencies"
 else
   echo "" >&2
-  echo "GlassDrops stores no data by design." >&2
+  echo "Ristrel Drop stores no data by design." >&2
   echo "Remove the dependency or get an explicit owner decision." >&2
   exit 1
 fi

@@ -1,4 +1,4 @@
-# GlassDrops
+# Ristrel Drop
 
 A Telegram Mini App and bot for live, end-to-end encrypted transfer of files
 and text between two people, or between your own devices.

@@ -1,5 +1,5 @@
 {
-  "name": "glassdrops",
+  "name": "ristrel-drop",
   "private": true,
   "version": "0.0.0",
   "packageManager": "pnpm@11.22.0",
@@ -7,7 +7,7 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "verify:mvp-bundle": "pnpm --filter @glassdrops/tma verify:mvp-bundle",
+    "verify:mvp-bundle": "pnpm --filter @ristrel-drop/tma verify:mvp-bundle",
     "gate": "bash scripts/gate.sh"
   }
 }

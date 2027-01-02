@@ -6,7 +6,7 @@ const version = "dev";
 
 <template>
   <main class="shell">
-    <h1>GlassDrops</h1>
+    <h1>Ristrel Drop</h1>
     <p class="tagline">Live encrypted transfer inside Telegram.</p>
     <p class="placeholder">Drop zone — coming soon</p>
     <footer>v{{ version }}</footer>

@@ -1,12 +1,12 @@
-# Contributing to GlassDrops
+# Contributing to Ristrel Drop
 
-Thanks for your interest. GlassDrops is currently in a pre-MVP phase driven
+Thanks for your interest. Ristrel Drop is currently in a pre-MVP phase driven
 by a single maintainer; external contributions are welcome through GitHub.
 
 ## How to contribute
 
 - Bug reports and enhancement requests: open a
-  [GitHub issue](https://github.com/jojouHZ/glassdrops/issues).
+  [GitHub issue](https://github.com/jojouHZ/ristrel-drop/issues).
 - Code changes: open a pull request against `main`. Keep changes focused;
   describe the problem and the approach in the PR body.
 - Security issues: do NOT file a public issue — use GitHub private

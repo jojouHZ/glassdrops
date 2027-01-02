@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug in GlassDrops
+about: Report a bug in Ristrel Drop
 title: "[Bug]"
 labels: type:bug
 assignees: ''

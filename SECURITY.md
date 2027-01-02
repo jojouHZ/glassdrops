@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Do not open a public issue. Use GitHub's
-[private security advisory](https://github.com/jojouHZ/glassdrops/security/advisories/new)
+[private security advisory](https://github.com/jojouHZ/ristrel-drop/security/advisories/new)
 form with a description, the affected commit and reproduction steps.
 
 We aim to acknowledge within 72 hours and assess severity within a week.

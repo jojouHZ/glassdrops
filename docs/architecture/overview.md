@@ -16,7 +16,7 @@ endpoint and the project skeleton.
 1. The Mini App sends `Telegram.WebApp.initData`. The server verifies its
    HMAC-SHA256 signature and rejects stale `auth_date` values.
 2. The sender creates a room. The invite link carries only the room id:
-   `t.me/glassdrops_bot/app?startapp=<room_id>`. No key is ever put in a link.
+   `t.me/ristrel-drop_bot/app?startapp=<room_id>`. No key is ever put in a link.
 3. When both sides are connected, the server passes WebRTC signaling between
    them over WSS and issues short-lived TURN credentials.
 4. Sessions connect through TURN (`iceTransportPolicy: "relay"`), so peers do

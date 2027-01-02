@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Suleimanov Roman Muzafeddinovich and contributors
 // SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 
-// Command server is the GlassDrops server. It must never write user content,
+// Command server is the Ristrel Drop server. It must never write user content,
 // initData or request bodies to disk or logs.
 package main
 
@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/jojouHZ/glassdrops/internal/config"
+	"github.com/jojouHZ/ristrel-drop/internal/config"
 )
 
 var version = "dev" // injected via -ldflags -X main.version in release builds
@@ -68,7 +68,7 @@ func newMux() *http.ServeMux {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]string{
 			"status":  "ok",
-			"service": "glassdrops",
+			"service": "ristrel-drop",
 			"version": version,
 		})
 	})
