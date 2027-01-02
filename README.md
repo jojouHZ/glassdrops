@@ -8,10 +8,11 @@ and text between two people, or between your own devices.
 ## Design
 
 - **Live transfer.** Both sides are connected at the same time.
-- **Nothing stored.** The server connects the two sides and relays encrypted
-  traffic. It keeps no files or messages.
-- **WebRTC over TURN**, so sessions work on mobile and corporate networks.
-- **Verified sessions.** Both sides compare a short code before transferring.
+- **No file storage.** The server connects the two sides and keeps no files or
+  messages.
+- **WebRTC**, direct where possible, relayed through TURN where networks block
+  a direct path.
+- **Verifiable sessions.** Both sides can compare a short code.
 
 See [the architecture overview](docs/architecture/overview.md).
 
